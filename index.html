@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0d12">
+<title>COUNT. | Tally Counter</title>
+
+<style>
+:root {
+  --bg: #0b0d12;
+  --panel: #131720;
+  --line: #252c39;
+  --muted: #8993a5;
+  --text: #f4f6fb;
+  --accent: #a8f0c6;
+  --accent-ink: #102219;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 0%, #1a2430, var(--bg) 65%);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+main { width: min(100%, 520px); }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.mark {
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 5px 11px;
+  border-radius: 9px;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.card {
+  background: linear-gradient(160deg,#171d28,#11151d);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 32px;
+  box-shadow: 0 24px 80px #0007;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status {
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.count {
+  font-size: clamp(75px,20vw,116px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -5px;
+  text-align: center;
+  margin: 45px 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.caption {
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+  margin-bottom: 35px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr;
+  gap: 12px;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  transition: .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active { transform: scale(.96); }
+
+.step {
+  min-height: 76px;
+  border-radius: 18px;
+  background: #202735;
+  color: white;
+  border: 1px solid #303949;
+  font-size: 28px;
+}
+
+.add {
+  min-height: 76px;
+  border-radius: 18px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 18px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.secondary {
+  flex: 1;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #171d27;
+  color: white;
+  font-size: 13px;
+}
+
+.saved {
+  margin-top: 18px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #11151d;
+}
+
+.saved-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.saved-head h2 { font-size: 14px; }
+
+.saved-head span, time {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#history {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#history li {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 0;
+  border-top: 1px solid #222a36;
+  font-size: 13px;
+}
+
+.empty { color: var(--muted); }
+
+footer {
+  text-align: center;
+  color: #626d7e;
+  font-size: 11px;
+  margin-top: 20px;
+}
+
+@media(max-width:380px) {
+  .card { padding: 20px 16px; }
+  .step,.add { min-height: 68px; }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+  <div class="brand">
+    <span class="mark">+</span>
+    <span>COUNT<span style="color:#a8f0c6">.</span></span>
+  </div>
+  <span class="eyebrow">Tally Counter</span>
+</header>
+
+<section class="card">
+
+  <div class="top">
+    <span class="eyebrow">Your count</span>
+    <span class="status">● Auto-saved</span>
+  </div>
+
+  <div class="count" id="count">0</div>
+
+  <div class="caption">
+    Tap the button to keep counting
+  </div>
+
+  <div class="actions">
+    <button class="step" id="minus">−</button>
+    <button class="add" id="plus">+ Add</button>
+    <button class="step" id="plusTen">+10</button>
+  </div>
+
+  <div class="toolbar">
+    <button class="secondary" id="save">Save count</button>
+    <button class="secondary" id="reset">↺ Reset</button>
+  </div>
+
+</section>
+
+<section class="saved">
+  <div class="saved-head">
+    <h2>Saved counts</h2>
+    <span id="savedTotal">0 entries</span>
+  </div>
+  <ul id="history"></ul>
+</section>
+
+<footer>
+  Your count stays saved in this browser.
+</footer>
+
+</main>
+
+<script>
+const COUNT_KEY = "count-tally-current-v1";
+const HISTORY_KEY = "count-tally-history-v1";
+
+let count = Math.max(
+  0,
+  Number(localStorage.getItem(COUNT_KEY)) || 0
+);
+
+let history = [];
+
+try {
+  history = JSON.parse(
+    localStorage.getItem(HISTORY_KEY) || "[]"
+  );
+
+  if (!Array.isArray(history)) history = [];
+} catch {
+  history = [];
+}
+
+const countEl = document.getElementById("count");
+const historyEl = document.getElementById("history");
+
+const format = n => new Intl.NumberFormat().format(n);
+
+function render() {
+  countEl.textContent = format(count);
+
+  localStorage.setItem(COUNT_KEY, String(count));
+
+  renderHistory();
+}
+
+function renderHistory() {
+  document.getElementById("savedTotal").textContent =
+    `${history.length} ${history.length === 1 ? "entry" : "entries"}`;
+
+  historyEl.replaceChildren();
+
+  if (history.length === 0) {
+    const li = document.createElement("li");
+    li.className = "empty";
+    li.textContent = "No saved counts yet.";
+    historyEl.appendChild(li);
+    return;
+  }
+
+  history.slice(0, 20).forEach(item => {
+    const li = document.createElement("li");
+
+    const value = document.createElement("strong");
+    value.textContent = format(item.value);
+
+    const time = document.createElement("time");
+    time.textContent = item.date;
+
+    li.append(value, time);
+    historyEl.appendChild(li);
+  });
+}
+
+document.getElementById("plus").onclick = () => {
+  count++;
+  render();
+};
+
+document.getElementById("minus").onclick = () => {
+  count = Math.max(0, count - 1);
+  render();
+};
+
+document.getElementById("plusTen").onclick = () => {
+  count += 10;
+  render();
+};
+
+document.getElementById("save").onclick = () => {
+  history.unshift({
+    value: count,
+    date: new Date().toLocaleString()
+  });
+
+  history = history.slice(0, 50);
+
+  localStorage.setItem(
+    HISTORY_KEY,
+    JSON.stringify(history)
+  );
+
+  renderHistory();
+
+  const btn = document.getElementById("save");
+  btn.textContent = "✓ Saved";
+
+  setTimeout(() => {
+    btn.textContent = "Save count";
+  }, 1100);
+};
+
+document.getElementById("reset").onclick = () => {
+  if (
+    count === 0 ||
+    confirm("Reset the current count to zero?")
+  ) {
+    count = 0;
+    render();
+  }
+};
+
+render();
+</script>
+
+</body>
+</html>
